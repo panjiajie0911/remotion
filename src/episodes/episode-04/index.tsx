@@ -1,8 +1,11 @@
+import {Audio} from "@remotion/media";
+import {Sequence} from "remotion";
+import narrationPart01 from "./assets/audio/1mp3.mp3";
 import {SeriesIntro, SERIES_INTRO_DURATION} from "../../components/intro/SeriesIntro";
 import {createEpisodeCover, EpisodeShell} from "../../design-system";
 import {theme} from "../../lib/theme";
 import {EPISODE04_META} from "./meta";
-import bgm from "./assets/video/bgm-normalized.mp3";
+// import bgm from "./assets/video/bgm-normalized.mp3";
 import {S01Preview, S01_DURATION_IN_FRAMES} from "./scenes/S01Preview";
 import {S02Scene, S02_DURATION_IN_FRAMES} from "./scenes/S02Scene";
 import {S03Scene, S03_DURATION_IN_FRAMES} from "./scenes/S03Scene";
@@ -102,9 +105,13 @@ export const EPISODE04_DURATION =
 export const Episode04Cover = createEpisodeCover(EPISODE04_META);
 
 export const Episode04 = () => (
+  <>
+  <Sequence from={EPISODE04_INTRO_DURATION} durationInFrames={1115} layout="none" name="配音 01 · 红领巾到对人生没有丝毫影响">
+    <Audio src={narrationPart01} volume={() => theme.audio.volume.voice} />
+  </Sequence>
   <EpisodeShell
     background={theme.palette.night}
-    music={bgm}
+    // music={bgm}
     musicVolume={0.15}
     intro={{
       name: "统一片头",
@@ -299,6 +306,7 @@ export const Episode04 = () => (
       },
     ]}
   />
+  </>
 );
 
 export default Episode04;

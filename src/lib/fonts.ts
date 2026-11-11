@@ -1,5 +1,5 @@
 import "./fonts.css";
 
-// Noto Sans SC, subset to the glyphs authored in this repo. Shipping the file
-// locally keeps renders deterministic and avoids hundreds of CJK font requests.
+// Prefer an installed Noto Sans SC, then the platform's Chinese sans-serif.
+// This keeps preview available when the generated font subset is absent.
 export const fontFamily = '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
