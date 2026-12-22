@@ -14,6 +14,7 @@ import {
 import { AutoSubtitles } from "../../design-system/AutoSubtitles";
 import captions from "./script/subtitles/第1段.mp4.json";
 import secondCaptions from "./script/subtitles/第2段.mp4.json";
+import thirdCaptions from "./script/subtitles/第3段.mp4.json";
 import thirdClip from "./assets/第3段.mp4";
 import secondClip from "./assets/第2段.mp4";
 import firstClip from "./assets/第1段.mp4";
@@ -97,10 +98,13 @@ export const Episode05 = () => (
         durationInFrames: THIRD_CLIP_DURATION,
         premountFor: 30,
         node: (
-          <Video
-            src={thirdClip}
-            style={{ width: "100%", height: "100%", objectFit: "contain" }}
-          />
+          <>
+            <Video
+              src={thirdClip}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
+            <AutoSubtitles captions={thirdCaptions} />
+          </>
         ),
       },
     ]}
