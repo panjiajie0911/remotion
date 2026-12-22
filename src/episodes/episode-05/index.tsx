@@ -77,7 +77,7 @@ export const Episode05 = () => (
           </>
         ),
       },
-      titleCard("《平庸之恶》"),
+      titleCard("平庸之恶"),
       {
         name: "第二段",
         durationInFrames: SECOND_CLIP_DURATION,
@@ -92,7 +92,7 @@ export const Episode05 = () => (
           </>
         ),
       },
-      titleCard("《弱者挥刀向更弱者》"),
+      titleCard("弱者挥刀向更弱者"),
       {
         name: "第三段",
         durationInFrames: THIRD_CLIP_DURATION,
