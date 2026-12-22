@@ -3,5 +3,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: block;
-  src: url("../assets/font/NotoSansSC-VF-subset.woff2") format("woff2");
+  /* The generated subset is not included in a fresh checkout. Use an
+     installed Noto Sans SC, or the fallback stack declared in fonts.ts. */
+  src: local("Noto Sans SC");
 }

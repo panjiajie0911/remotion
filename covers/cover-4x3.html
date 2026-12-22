@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>cover 4:3</title>
+<style>
+  @font-face{font-family:'NSerif';src:url('fonts/NotoSerifSC-VF.ttf');font-weight:200 900;font-display:block;}
+  @font-face{font-family:'Kai';src:url('fonts/simkai.ttf');font-weight:400;font-display:block;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1600px;height:1200px;overflow:hidden;background:#F2EADC;}
+  .page{position:relative;width:1600px;height:1200px;overflow:hidden;
+        background:radial-gradient(1400px 1100px at 68% 28%, #FAF5EA 0%, #F2EADC 55%, #EADFCC 100%);}
+
+  .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.5;}
+  .vignette{position:absolute;inset:0;box-shadow:inset 0 0 200px rgba(96,64,40,.14);}
+
+  /* exercise-book rules */
+  .ruled{position:absolute;left:0;right:0;top:900px;bottom:0;
+         background-image:repeating-linear-gradient(to bottom, rgba(47,111,99,.16) 0 1px, transparent 1px 72px);}
+  .margin-line{position:absolute;left:178px;top:900px;bottom:0;width:2px;background:rgba(216,65,47,.22);}
+
+  /* sun disc */
+  .sun{position:absolute;left:872px;top:238px;width:566px;height:566px;border-radius:50%;
+       background:radial-gradient(circle at 46% 40%, #F9D191 0%, #EFB463 56%, #E3A047 100%);}
+  .sun::after{content:'';position:absolute;inset:0;border-radius:50%;
+       background-image:radial-gradient(rgba(146,78,24,.6) 2.1px, transparent 2.35px);
+       background-size:9px 9px;opacity:.32;mix-blend-mode:multiply;}
+
+  /* scarf */
+  .scarf{position:absolute;left:806px;top:300px;width:700px;height:520px;
+         transform:rotate(-5deg);filter:drop-shadow(0 26px 34px rgba(84,44,26,.20));}
+
+  .kicker{position:absolute;left:96px;top:98px;display:flex;align-items:center;gap:20px;
+          font-family:'NSerif';font-weight:500;color:#2F6F63;font-size:25px;letter-spacing:.40em;}
+  .kicker i{display:block;width:74px;height:2px;background:#2F6F63;opacity:.55;}
+  .kicker b{font-weight:600;font-size:27px;letter-spacing:.14em;}
+
+  h1{position:absolute;left:90px;top:414px;font-family:'NSerif';font-weight:800;font-size:108px;
+     line-height:1.10;color:#22302D;letter-spacing:.015em;white-space:nowrap;}
+  .rule{position:absolute;left:96px;top:592px;width:152px;height:7px;background:#D8412F;}
+  .sub{position:absolute;left:96px;top:636px;font-family:'NSerif';font-weight:400;font-size:42px;
+       line-height:1.5;color:#3B4A45;letter-spacing:.06em;white-space:nowrap;}
+  .foot{position:absolute;left:96px;top:924px;font-family:'Kai';font-size:29px;color:#6E837C;letter-spacing:.18em;}
+
+  .reg{position:absolute;width:26px;height:26px;opacity:.28;}
+  .reg:before,.reg:after{content:'';position:absolute;background:#2F6F63;}
+  .reg:before{left:0;top:12px;width:26px;height:1px;}
+  .reg:after{left:12px;top:0;width:1px;height:26px;}
+  .r1{left:36px;top:36px}.r2{right:36px;top:36px}.r3{left:36px;bottom:36px}.r4{right:36px;bottom:36px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="ruled"></div>
+  <div class="margin-line"></div>
+
+  <div class="sun"></div>
+
+  <div class="scarf">
+    <svg viewBox="0 0 700 520" width="700" height="520">
+      <defs>
+        <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="1.8" cy="1.8" r="1.05" fill="#8C2212" opacity="0.5"/>
+        </pattern>
+      </defs>
+
+      <!-- riso misregistration ghost -->
+      <g transform="translate(16,-12)" opacity="0.16" fill="#2F6F63">
+        <path d="M330,132 C268,214 150,344 68,430 C210,468 490,468 632,430 C550,344 432,214 370,132 Z"/>
+      </g>
+
+      <!-- untied tails -->
+      <path d="M318,126 C298,101 270,79 242,66 C230,61 233,45 245,50 C278,62 310,85 334,111 Z" fill="#CB3829"/>
+      <path d="M382,126 C402,101 430,79 458,66 C470,61 467,45 455,50 C422,62 390,85 366,111 Z" fill="#CB3829"/>
+
+      <!-- scarf body -->
+      <path d="M330,132 C268,214 150,344 68,430 C210,468 490,468 632,430 C550,344 432,214 370,132 Z" fill="#D8412F"/>
+      <path d="M330,132 C268,214 150,344 68,430 C210,468 490,468 632,430 C550,344 432,214 370,132 Z" fill="url(#ht)" opacity="0.26"/>
+
+      <!-- folds -->
+      <g fill="none" stroke="#7E1E10" stroke-opacity="0.22" stroke-width="3.5" stroke-linecap="round">
+        <path d="M350,152 C352,244 350,342 350,446"/>
+        <path d="M350,152 C312,242 252,352 212,442"/>
+        <path d="M350,152 C388,242 448,352 488,442"/>
+      </g>
+      <path d="M330,132 C268,214 150,344 68,430" fill="none" stroke="#F0775B" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+
+      <!-- knot -->
+      <g transform="rotate(-8 350 108)">
+        <rect x="313" y="84" width="74" height="50" rx="13" fill="#CC3829"/>
+        <path d="M326,99 C341,114 362,114 375,97" fill="none" stroke="#8E2313" stroke-opacity="0.38" stroke-width="3.5"/>
+        <rect x="313" y="84" width="74" height="50" rx="13" fill="url(#ht)" opacity="0.24"/>
+      </g>
+
+      <!-- air specks -->
+      <circle cx="120" cy="300" r="4.5" fill="#2F6F63" opacity="0.42"/>
+      <circle cx="150" cy="336" r="2.8" fill="#2F6F63" opacity="0.32"/>
+      <circle cx="100" cy="358" r="3" fill="#D8412F" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <div class="kicker"><i></i><b>01</b>童年焦虑手记</div>
+
+  <h1>你今天焦虑的事</h1>
+  <div class="rule"></div>
+  <div class="sub">不过只是小学时候忘带的红领巾</div>
+
+  <div class="foot">小学 · 星期一 · 早读铃响</div>
+
+  <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
+
+  <svg class="grain" width="100%" height="100%">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)" opacity="0.28"/>
+  </svg>
+  <div class="vignette"></div>
+</div>
+</body>
+</html>
