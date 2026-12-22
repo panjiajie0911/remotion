@@ -11,10 +11,10 @@ import {
   TITLE_CARD_DURATION,
 } from "./timeline";
 import { AutoSubtitles } from "../../design-system/AutoSubtitles";
-import captions from "./script/subtitles/第1期.mp4.json";
+import captions from "./script/subtitles/第1段.mp4.json";
 import secondCaptions from "./script/subtitles/第2段.mp4.json";
 import secondClip from "./assets/第2段.mp4";
-import firstClip from "./assets/第1期.mp4";
+import firstClip from "./assets/第1段.mp4";
 
 export {
   EPISODE05_DURATION,

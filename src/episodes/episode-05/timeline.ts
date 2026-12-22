@@ -2,7 +2,7 @@ import {SERIES_INTRO_DURATION} from "../../components/intro/SeriesIntro";
 
 export const EPISODE05_FPS = 30;
 export const EPISODE05_INTRO_DURATION = SERIES_INTRO_DURATION;
-export const FIRST_CLIP_DURATION = Math.ceil(73.257 * EPISODE05_FPS);
+export const FIRST_CLIP_DURATION = Math.ceil(22.613 * EPISODE05_FPS);
 export const TITLE_CARD_DURATION = 3 * EPISODE05_FPS;
 export const SECOND_CLIP_DURATION = Math.ceil(73.257 * EPISODE05_FPS);
 export const EPISODE05_DURATION =
