@@ -1,11 +1,18 @@
+import { AbsoluteFill } from "remotion";
 import { Video } from "@remotion/media";
 import { EpisodeShell, createEpisodeCover } from "../../design-system";
 import { SeriesIntro } from "../../components/intro/SeriesIntro";
 import { theme } from "../../lib/theme";
 import { EPISODE05_META } from "./meta";
-import { EPISODE05_INTRO_DURATION, FIRST_CLIP_DURATION } from "./timeline";
+import {
+  EPISODE05_INTRO_DURATION,
+  FIRST_CLIP_DURATION,
+  SECOND_CLIP_DURATION,
+  TITLE_CARD_DURATION,
+} from "./timeline";
 import { AutoSubtitles } from "../../design-system/AutoSubtitles";
 import captions from "./script/subtitles/第1期.mp4.json";
+import secondClip from "./assets/第2段.mp4";
 import firstClip from "./assets/第1期.mp4";
 
 export {
@@ -44,6 +51,36 @@ export const Episode05 = () => (
             />
             <AutoSubtitles captions={captions} />
           </>
+        ),
+      },
+      {
+        name: "《平庸之恶》",
+        durationInFrames: TITLE_CARD_DURATION,
+        node: (
+          <AbsoluteFill
+            style={{
+              backgroundColor: "#000",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#fff",
+              fontSize: 80,
+              letterSpacing: 6,
+              lineHeight: 1,
+            }}
+          >
+            《平庸之恶》
+          </AbsoluteFill>
+        ),
+      },
+      {
+        name: "第二段",
+        durationInFrames: SECOND_CLIP_DURATION,
+        premountFor: 30,
+        node: (
+          <Video
+            src={secondClip}
+            style={{ width: "100%", height: "100%", objectFit: "contain" }}
+          />
         ),
       },
     ]}
