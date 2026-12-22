@@ -30,6 +30,7 @@
     "typescript": "5.9.3"
   },
   "scripts": {
+    "subtitles": "node scripts/subtitles.mjs",
     "dev": "node scripts/episode.mjs preview episode-04",
     "build": "node scripts/episode.mjs bundle episode-04",
     "upgrade": "remotion upgrade",
